@@ -12,6 +12,7 @@ class NPC{
         NPCs.push(this);
         this.tint = color(iRandom(255), iRandom(255), iRandom(255));
         this.debugMsg = true;
+        this.deathCooldown = 3;
     };
 
     printDebug(txt=""){

@@ -18,6 +18,18 @@ class Game{
             this.spawnCooldownMax = iRandom(10)+5;
             this.spawnCooldown = this.spawnCooldownMax;
         } else {this.spawnCooldown-=deltaToSec()};
+
+        for (let room of rooms){
+            for (let NPC of room.get_NPCs()){
+                if (NPC.get_status() == "dead"){
+                    if (NPC.deathCooldown > 0){
+                        NPC.deathCooldown-=deltaToSec();
+                    } else {
+                        room.remove_NPC(NPC);
+                    }
+                }
+            }
+        }
     };
 
     render(){
@@ -34,7 +46,7 @@ class Game{
     };
 
     logic(){
-        //if (this.get_room(3).get_NPCs().length > 0){this.gameOver()};
+        if (this.get_room(Tid).get_NPCs().length > 0){this.gameOver()};
     };
 
     gameOver(){
